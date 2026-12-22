@@ -7,6 +7,7 @@ const cliente = window.supabase.createClient(
 const $ = id => document.getElementById(id);
 
 let registros = [];
+let folioEditando = null;
 
 const ADMIN_UID =
     "736f759e-cbe3-4543-8a2e-9a347eb00e13";
@@ -102,7 +103,43 @@ const valores = [
             fila.appendChild(celda);
         });
 
-        tabla.appendChild(fila);
+const acciones = document.createElement("td");
+acciones.className = "acciones";
+
+// Botón Visualizar
+const visualizar = document.createElement("button");
+visualizar.textContent = "Visualizar";
+visualizar.className = "btn-visualizar";
+visualizar.addEventListener("click", () => {
+    visualizarRegistro(registro);
+});
+
+// Botón Editar
+const editar = document.createElement("button");
+editar.textContent = "Editar";
+editar.className = "btn-editar";
+
+editar.addEventListener("click", () => {
+    editarRegistro(registro);
+});
+
+// Botón Eliminar
+const eliminar = document.createElement("button");
+eliminar.textContent = "Eliminar";
+eliminar.className = "btn-eliminar";
+
+eliminar.addEventListener("click", () => {
+    eliminarRegistro(registro.folio);
+});
+
+// Agregar los tres botones
+acciones.appendChild(visualizar);
+acciones.appendChild(editar);
+acciones.appendChild(eliminar);
+
+fila.appendChild(acciones);
+tabla.appendChild(fila);
+
     });
 }
 
@@ -149,6 +186,12 @@ $("nuevo").addEventListener("click", () => {
 $("cancelarNuevo").addEventListener("click", () => {
     $("formularioNuevo").hidden = true;
     $("registroForm").reset();
+    folioEditando = null;
+
+$("nuevoFolio").readOnly = false;
+
+$("formularioNuevo").querySelector("h2")
+    .textContent = "Nuevo registro de prueba";
 });
 
 $("registroForm").addEventListener("submit", async e => {
@@ -166,9 +209,28 @@ $("registroForm").addEventListener("submit", async e => {
 
     $("mensajeRegistro").textContent = "Guardando...";
 
-    const { error } = await cliente
+    
+let respuesta;
+
+if (folioEditando !== null) {
+
+    respuesta = await cliente
+        .from("resultados_demo")
+        .update(registro)
+        .eq("folio", folioEditando)
+        .select("folio")
+        .single();
+
+} else {
+
+    respuesta = await cliente
         .from("resultados_demo")
         .insert(registro);
+
+}
+
+const { error } = respuesta;
+
 
     if (error) {
         $("mensajeRegistro").style.color = "red";
@@ -177,7 +239,129 @@ $("registroForm").addEventListener("submit", async e => {
     }
 
     $("registroForm").reset();
+    folioEditando = null;
+
+$("nuevoFolio").readOnly = false;
+
+$("formularioNuevo").querySelector("h2")
+    .textContent = "Nuevo registro de prueba";
     $("formularioNuevo").hidden = true;
 
     await cargarRegistros();
+});
+
+async function eliminarRegistro(folio) {
+
+    if (!folio.startsWith("DEMO-")) {
+        alert("Solo se permiten registros de demostración.");
+        return;
+    }
+
+    const confirmar = confirm(
+        "¿Deseas eliminar el registro de prueba " +
+        folio + "?\n\nEsta acción no se puede deshacer."
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    const { data, error } = await cliente
+        .from("resultados_demo")
+        .delete()
+        .eq("folio", folio)
+        .select("folio");
+
+    if (error) {
+        alert("Error al eliminar: " + error.message);
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        alert("No se pudo eliminar el registro.");
+        return;
+    }
+
+    alert("Registro de prueba eliminado correctamente.");
+
+    await cargarRegistros();
+}
+
+function editarRegistro(registro) {
+
+    if (!registro.folio.startsWith("DEMO-")) {
+        return;
+    }
+
+    folioEditando = registro.folio;
+
+    $("nuevoFolio").value = registro.folio;
+    $("nuevoFolio").readOnly = true;
+
+    $("nuevoNombre").value = registro.nombre;
+    $("nuevoListening").value = registro.listening;
+    $("nuevoStructure").value = registro.structure;
+    $("nuevoReading").value = registro.reading;
+    $("nuevaFecha").value = registro.fecha_evaluacion;
+
+    $("formularioNuevo").hidden = false;
+
+    $("formularioNuevo").querySelector("h2")
+        .textContent = "Editar registro de prueba";
+
+    $("mensajeRegistro").textContent = "";
+
+    $("formularioNuevo").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function visualizarRegistro(registro) {
+
+    const total = Math.round(
+        (
+            registro.listening +
+            registro.structure +
+            registro.reading
+        ) * 10 / 3
+    );
+
+    const datos = [
+        ["Student Number", registro.folio],
+        ["Name", registro.nombre],
+        ["Listening Comprehension", registro.listening],
+        ["Structure and Written Expression", registro.structure],
+        ["Reading Comprehension", registro.reading],
+        ["Total Score", total],
+        ["Evaluation Date", registro.fecha_evaluacion]
+    ];
+
+    const tabla = $("datosIndividuales");
+
+    tabla.replaceChildren();
+
+    datos.forEach(([titulo, valor]) => {
+
+        const fila = document.createElement("tr");
+        const etiqueta = document.createElement("td");
+        const contenido = document.createElement("td");
+
+        etiqueta.textContent = titulo;
+        contenido.textContent = valor;
+
+        if (titulo === "Total Score") {
+            fila.className = "fila-total";
+        }
+
+        fila.appendChild(etiqueta);
+        fila.appendChild(contenido);
+        tabla.appendChild(fila);
+
+    });
+
+    $("ventanaResultado").showModal();
+}
+
+$("cerrarResultado").addEventListener("click", () => {
+    $("ventanaResultado").close();
 });

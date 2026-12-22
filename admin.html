@@ -135,6 +135,117 @@ tr:hover td { background: #f1f5f9; }
     main { padding: 15px; }
     .login { margin: 40px 15px; }
 }
+.acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-editar {
+    background: #d97706;
+    padding: 8px 12px;
+}
+
+.btn-eliminar {
+    background: #b91c1c;
+    padding: 8px 12px;
+}
+
+.btn-editar:hover {
+    background: #b45309;
+}
+
+.btn-eliminar:hover {
+    background: #991b1b;
+}
+.btn-visualizar {
+    background: #07335e;
+    padding: 8px 12px;
+}
+
+.btn-visualizar:hover {
+    background: #12558c;
+}
+
+#ventanaResultado {
+    width: 450px;
+    max-width: 95%;
+    border: none;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 25px #00000030;
+}
+
+#ventanaResultado::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+#ventanaResultado h2,
+#ventanaResultado h3 {
+    color: #07335e;
+}
+
+#ventanaResultado td:first-child {
+    font-weight: bold;
+    color: #07335e;
+}
+
+#ventanaResultado button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.aviso-demo {
+    color: #b91c1c;
+    font-weight: bold;
+    text-align: center;
+}
+
+.fila-total {
+    background: #dedede;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#ventanaResultado {
+    width: 450px;
+    max-width: 95%;
+    border: none;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 25px #00000030;
+}
+
+#ventanaResultado::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+#ventanaResultado h2,
+#ventanaResultado h3 {
+    color: #07335e;
+}
+
+#ventanaResultado td:first-child {
+    font-weight: bold;
+    color: #07335e;
+}
+
+#ventanaResultado button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.aviso-demo {
+    color: #b91c1c;
+    font-weight: bold;
+    text-align: center;
+}
+
+.fila-total {
+    background: #dedede;
+    font-size: 18px;
+    font-weight: bold;
+}
+
 </style>
 </head>
 
@@ -245,6 +356,7 @@ tr:hover td { background: #f1f5f9; }
                             <th>Reading</th>
                             <th>Total Score</th>
                             <th>Fecha</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody id="resultados"></tbody>
@@ -254,8 +366,32 @@ tr:hover td { background: #f1f5f9; }
     </main>
 </section>
 
+
+
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
+
+<dialog id="ventanaResultado">
+
+    <h2>English Practice Score Report</h2>
+
+    <p class="aviso-demo">
+        DEMO — SIN VALIDEZ OFICIAL
+    </p>
+
+    <h3>Student Information</h3>
+
+    <table>
+        <tbody id="datosIndividuales"></tbody>
+    </table>
+
+    <button type="button" id="cerrarResultado">
+        Cerrar
+    </button>
+
+</dialog>
+
 <script src="js/admin.js"></script>
 
 </body>

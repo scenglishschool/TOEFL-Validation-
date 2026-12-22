@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>English Practice Results - DEMO</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #f2f3f5;
+            font-family: Arial, sans-serif;
+            color: #243447;
+        }
+
+        header {
+            background: #0b3259;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .reporte {
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #00000015;
+        }
+
+        .demo {
+            color: #b91c1c;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 15px 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            color: #0b3259;
+        }
+
+        .total {
+            background: #e8edf3;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 700px) {
+            .reporte {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>English Practice Results</h1>
+        <p>Practice Score Report</p>
+    </header>
+
+    <main class="reporte">
+
+        <p class="demo">
+            DEMO — SIN VALIDEZ OFICIAL
+        </p>
+
+        <p id="estado">
+            Esperando acceso autorizado...
+        </p>
+
+        <section id="reporteDatos" hidden>
+
+            <h2>Student Information</h2>
+
+            <table>
+                <tr>
+                    <td>Student Number</td>
+                    <td id="folio"></td>
+                </tr>
+
+                <tr>
+                    <td>Name</td>
+                    <td id="nombre"></td>
+                </tr>
+
+                <tr>
+                    <td>Listening Comprehension</td>
+                    <td id="listening"></td>
+                </tr>
+
+                <tr>
+                    <td>Structure and Written Expression</td>
+                    <td id="structure"></td>
+                </tr>
+
+                <tr>
+                    <td>Reading Comprehension</td>
+                    <td id="reading"></td>
+                </tr>
+
+                <tr class="total">
+                    <td>Total Score</td>
+                    <td id="total"></td>
+                </tr>
+
+                <tr>
+                    <td>Evaluation Date</td>
+                    <td id="fecha"></td>
+                </tr>
+            </table>
+
+        </section>
+
+        <footer>
+            Demonstration system — Practice results only.
+            Not an official certificate.
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/reporte.js"></script>
+
+</body>
+</html>

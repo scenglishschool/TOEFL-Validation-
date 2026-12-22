@@ -245,7 +245,54 @@ tr:hover td { background: #f1f5f9; }
     font-size: 18px;
     font-weight: bold;
 }
+.modal-qr {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
 
+.modal-qr[hidden] {
+    display: none;
+}
+
+.contenido-qr {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 360px;
+    max-width: 90%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#codigoQR {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+.contenido-qr button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+}
+
+.btn-qr {
+    background: #16803c;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-qr:hover {
+    background: #11652f;
+}
 </style>
 </head>
 
@@ -392,7 +439,33 @@ tr:hover td { background: #f1f5f9; }
 
 </dialog>
 
-<script src="js/admin.js"></script>
 
+<div id="modalQR" class="modal-qr" hidden>
+    <div class="contenido-qr">
+
+        <h2>Código QR del registro</h2>
+
+        <p>Reporte DEMO — Sin validez oficial</p>
+
+        <p id="folioQR"></p>
+
+        <div id="codigoQR"></div>
+
+        <button id="descargarQR">
+            Descargar QR
+        </button>
+
+        <button id="copiarEnlaceQR">
+            Copiar enlace
+        </button>
+
+        <button id="cerrarQR">
+            Cerrar
+        </button>
+
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/admin.js"></script>
 </body>
 </html>

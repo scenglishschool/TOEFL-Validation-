@@ -1,3 +1,4 @@
+let enlaceQRActual = "";
 
 const cliente = window.supabase.createClient(
     SUPABASE_URL,
@@ -48,8 +49,8 @@ async function cargarRegistros() {
     $("estado").className = "";
 
     const { data, error } = await cliente
-        .from("resultados_demo")
-        .select("folio,nombre,listening,structure,reading,fecha_evaluacion")
+       .from("resultados_demo")
+.select("id, folio, nombre, listening, structure, reading, fecha_evaluacion, token_compartir, compartir_activo")
         .order("folio");
 
     if (error) {
@@ -110,6 +111,15 @@ acciones.className = "acciones";
 const visualizar = document.createElement("button");
 visualizar.textContent = "Visualizar";
 visualizar.className = "btn-visualizar";
+const btnQR = document.createElement("button");
+
+btnQR.textContent = "QR";
+btnQR.className = "btn-qr";
+btnQR.type = "button";
+
+btnQR.addEventListener("click", () => {
+    generarQR(registro);
+});
 visualizar.addEventListener("click", () => {
     visualizarRegistro(registro);
 });
@@ -136,6 +146,7 @@ eliminar.addEventListener("click", () => {
 acciones.appendChild(visualizar);
 acciones.appendChild(editar);
 acciones.appendChild(eliminar);
+acciones.appendChild(btnQR);
 
 fila.appendChild(acciones);
 tabla.appendChild(fila);
@@ -364,4 +375,88 @@ function visualizarRegistro(registro) {
 
 $("cerrarResultado").addEventListener("click", () => {
     $("ventanaResultado").close();
+});
+document.addEventListener("DOMContentLoaded", () => {
+
+    const botonCerrarQR = document.getElementById("cerrarQR");
+
+    if (botonCerrarQR) {
+        botonCerrarQR.addEventListener("click", () => {
+            document.getElementById("modalQR").hidden = true;
+        });
+    }
+
+});
+function generarQR(registro) {
+
+    const contenedor = document.getElementById("codigoQR");
+
+    contenedor.replaceChildren();
+
+    document.getElementById("folioQR").textContent =
+        "Folio: " + registro.folio;
+
+    if (!registro.token_compartir) {
+    alert("El registro no tiene un token asignado.");
+    return;
+}
+
+if (!registro.compartir_activo) {
+    alert("El acceso compartido está desactivado.");
+    return;
+}
+
+const enlace = new URL("reporte.html", window.location.href);
+
+enlace.searchParams.set("token", registro.token_compartir);
+
+enlaceQRActual = enlace.href;
+
+    new QRCode(contenedor, {
+        text: enlaceQRActual,
+        width: 220,
+        height: 220,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+
+    document.getElementById("modalQR").hidden = false;
+}
+document.addEventListener("click", async (event) => {
+
+    if (event.target.id === "descargarQR") {
+
+        const canvas = document.querySelector("#codigoQR canvas");
+
+        if (!canvas) {
+            alert("No se encontró el código QR");
+            return;
+        }
+
+        const enlace = document.createElement("a");
+
+        enlace.href = canvas.toDataURL("image/png");
+        enlace.download = "QR-DEMO.png";
+
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+    }
+
+    if (event.target.id === "copiarEnlaceQR") {
+
+        if (!enlaceQRActual) {
+            alert("No hay un enlace generado");
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(enlaceQRActual);
+            alert("Enlace copiado correctamente");
+        } catch (error) {
+            prompt("Copia el siguiente enlace:", enlaceQRActual);
+        }
+    }
+
 });

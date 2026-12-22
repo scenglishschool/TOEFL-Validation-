@@ -1,0 +1,12 @@
+INICIO DEL PROYECTO — SC English School
+
+1. Descomprime la carpeta.
+2. Abre Visual Studio Code.
+3. Selecciona Archivo > Abrir carpeta y elige "toefl_validacion_inicio".
+4. Abre index.html en tu navegador (doble clic también funciona).
+
+Esta primera etapa reproduce la estructura visual de la captura con datos ficticios.
+Todavía no es un sistema de emisión ni validación oficial, no tiene base de datos ni
+panel administrativo. Esas funciones se agregarán en las siguientes etapas.
+
+No publiques datos personales reales en esta versión de demostración.

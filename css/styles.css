@@ -1,0 +1,137 @@
+* { box-sizing: border-box; }
+
+:root {
+  --navy: #073b6b;
+  --page: #f5f5f5;
+  --line: #d8d8d8;
+  --text: #222;
+}
+
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.site-header {
+  min-height: 69px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  background: var(--navy);
+  color: #fff;
+  font: bold 26px Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+
+.page-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 54px 18px;
+}
+
+.score-card {
+  width: min(100%, 328px);
+  padding: 37px 24px 30px;
+  background: #fff;
+  border-radius: 9px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.11);
+}
+
+h1 {
+  display: inline-block;
+  margin: 0 0 25px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid var(--navy);
+  color: var(--navy);
+  font-size: 17px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+h2 {
+  margin: 0 0 14px;
+  color: var(--navy);
+  font-size: 17px;
+}
+
+.student-data { margin: 0; font-size: 12px; }
+.student-data .data-row {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  min-height: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.student-data dt, .student-data dd {
+  margin: 0;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+}
+.student-data dt {
+  background: #fafafa;
+  color: var(--navy);
+  font-weight: bold;
+}
+.student-data dd { overflow-wrap: anywhere; }
+
+.scores {
+  margin-top: 20px;
+  padding-top: 7px;
+  border-top: 1px solid #aaa;
+  font-size: 12px;
+}
+.score-row, .total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 8px;
+}
+.score-row strong, .total-row strong { font-weight: 400; }
+.total-row {
+  background: #d6d6d6;
+  font-size: 16px;
+  font-weight: bold;
+}
+.total-row strong { font-weight: bold; }
+
+.evaluation-date {
+  margin: 7px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #aaa;
+  font-size: 12px;
+}
+.demo-note {
+  margin: 16px 0 0;
+  color: #777;
+  font-size: 9px;
+  text-align: center;
+}
+
+.site-footer {
+  min-height: 59px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .site-header { font-size: 22px; }
+  .page-main { padding: 30px 12px; }
+  .score-card { padding: 28px 18px 24px; }
+  h1 { font-size: 15px; }
+  .score-row { font-size: 11px; }
+}

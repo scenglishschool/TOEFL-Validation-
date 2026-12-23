@@ -234,12 +234,10 @@ $("registroForm").addEventListener("submit", async e => {
         $("mensajeRegistro").textContent = "Revisa los campos obligatorios.";
         return;
     }
-    insert({
-    ...registro,
-    compartir_activo: true 
-});
+    
 
     
+
 let respuesta;
 
 if (folioEditando !== null) {
@@ -255,11 +253,15 @@ if (folioEditando !== null) {
 
     respuesta = await cliente
         .from("resultados_demo")
-        .insert(registro);
+        .insert({
+            ...registro,
+            compartir_activo: true
+        });
 
 }
 
 const { error } = respuesta;
+
 
 
     if (error) {

@@ -428,9 +428,7 @@ if (!registro.compartir_activo) {
     return;
 }
 
-const enlace = new URL(
-    "https://urirko45chicho-boop.github.io/TOEFL-Validation-/reporte.html"
-);
+const enlace = new URL("reporte.html", window.location.href);
 
 enlace.searchParams.set("token", registro.token_compartir);
 

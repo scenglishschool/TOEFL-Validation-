@@ -427,8 +427,9 @@ if (!registro.compartir_activo) {
     alert("El acceso compartido está desactivado.");
     return;
 }
-
-const enlace = new URL("reporte.html", window.location.href);
+const enlace = new URL(
+    "https://scenglishschool.github.io/TOEFL-Validation-/reporte.html"
+);
 
 enlace.searchParams.set("token", registro.token_compartir);
 

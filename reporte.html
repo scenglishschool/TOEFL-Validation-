@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,36 +6,91 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>English Practice Results - DEMO</title>
-
+    <title>SC English School | Score Report</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
     <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
         body {
             margin: 0;
-            background: #f2f3f5;
-            font-family: Arial, sans-serif;
-            color: #243447;
+            background: #f1f3f6;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #263648;
         }
 
         header {
-            background: #0b3259;
+            background: white;
+            border-bottom: 4px solid #102e50;
+            padding: 24px;
+        }
+
+        .encabezado {
+            max-width: 850px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo {
+            background: #102e50;
             color: white;
-            padding: 25px;
-            text-align: center;
+            width: 75px;
+            height: 75px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .institucion h1 {
+            color: #102e50;
+            font-size: 27px;
+            margin: 0 0 6px;
+        }
+
+        .institucion p {
+            color: #64748b;
+            margin: 0;
+            font-size: 14px;
         }
 
         .reporte {
-            max-width: 650px;
-            margin: 40px auto;
+            max-width: 850px;
+            margin: 35px auto;
             background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px #00000015;
+            padding: 35px;
+            border: 1px solid #dce1e7;
+            border-radius: 6px;
+            box-shadow: 0 4px 18px #0000000c;
         }
 
-        .demo {
-            color: #b91c1c;
-            font-weight: bold;
+        .titulo {
             text-align: center;
+            color: #102e50;
+            font-size: 25px;
+            margin: 0 0 30px;
+            letter-spacing: 1px;
+        }
+
+        .seccion {
+            background: #102e50;
+            color: white;
+            padding: 12px 15px;
+            font-size: 15px;
+            margin: 25px 0 0;
+            letter-spacing: 0.5px;
         }
 
         table {
@@ -43,68 +99,254 @@
         }
 
         td {
-            padding: 15px 8px;
-            border-bottom: 1px solid #ddd;
+            padding: 17px 14px;
+            border-bottom: 1px solid #dce1e7;
+            font-size: 15px;
         }
 
         td:first-child {
             font-weight: bold;
-            color: #0b3259;
+            color: #102e50;
+            width: 65%;
+        }
+
+        .puntajes td:last-child {
+            text-align: center;
+            font-weight: bold;
+            font-size: 19px;
         }
 
         .total {
             background: #e8edf3;
-            font-size: 22px;
+        }
+
+        .total td {
+            font-size: 21px;
+            font-weight: bold;
+            padding: 22px 14px;
+            color: #102e50;
+        }
+
+        #total {
+            font-size: 32px;
+            text-align: center;
+        }
+
+        #estado {
+            text-align: center;
+            color: #64748b;
+            padding: 15px;
+        }
+
+        .aviso-prueba {
+            color: #b91c1c;
+            background: #fff5f5;
+            border: 1px solid #fecaca;
+            padding: 12px;
+            text-align: center;
             font-weight: bold;
         }
 
         footer {
             text-align: center;
-            color: #666;
-            font-size: 13px;
-            margin-top: 25px;
+            border-top: 1px solid #dce1e7;
+            padding-top: 25px;
+            margin-top: 35px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: #102e50;
+            font-size: 16px;
         }
 
         @media (max-width: 700px) {
+
+            header {
+                padding: 18px;
+            }
+
+            .logo {
+                width: 55px;
+                height: 55px;
+                font-size: 25px;
+            }
+
+            .institucion h1 {
+                font-size: 21px;
+            }
+
+            .institucion p {
+                font-size: 12px;
+            }
+
             .reporte {
                 margin: 15px;
-                padding: 20px;
+                padding: 18px;
+            }
+
+            .titulo {
+                font-size: 20px;
+            }
+
+            td {
+                padding: 14px 8px;
+                font-size: 13px;
+                overflow-wrap: anywhere;
+            }
+
+            .total td {
+                font-size: 17px;
+            }
+
+            #total {
+                font-size: 26px;
             }
         }
+
+        @media print {
+
+            body {
+                background: white;
+            }
+
+            .reporte {
+                margin: 15px auto;
+                box-shadow: none;
+            }
+
+            * {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+.resumen-resultados {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+    padding: 12px 0;
+}
+
+.bloque-puntaje,
+.bloque-nivel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+}
+
+.bloque-nivel {
+    border-left: 2px solid #b6c5d5;
+}
+
+.resumen-resultados span {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+#total,
+#nivel {
+    font-size: 46px;
+    font-weight: bold;
+    color: #102e50;
+}
+
+.resumen-resultados small {
+    font-size: 13px;
+    font-weight: normal;
+    color: #64748b;
+}
+
+@media (max-width: 500px) {
+    #total,
+    #nivel {
+        font-size: 34px;
+    }
+
+    .resumen-resultados span {
+        font-size: 11px;
+    }
+}
     </style>
 </head>
 
 <body>
 
     <header>
-        <h1>English Practice Results</h1>
-        <p>Practice Score Report</p>
+
+        <div class="encabezado">
+
+            <div class="logo">SC</div>
+
+            <div class="institucion">
+
+                <h1>SC English School</h1>
+
+                <p>English Language Assessment</p>
+
+            </div>
+
+        </div>
+
     </header>
 
     <main class="reporte">
 
-        <p class="demo">
-            DEMO — SIN VALIDEZ OFICIAL
-        </p>
+        <h2 class="titulo">
+            INDIVIDUAL SCORE REPORT
+        </h2>
 
         <p id="estado">
-            Esperando acceso autorizado...
+            Loading assessment results...
         </p>
 
         <section id="reporteDatos" hidden>
 
-            <h2>Student Information</h2>
+            <p id="avisoPrueba" class="aviso-prueba">
+                DEMO — PRACTICE RECORD
+            </p>
+
+            <h3 class="seccion">
+                STUDENT INFORMATION
+            </h3>
 
             <table>
+
                 <tr>
                     <td>Student Number</td>
                     <td id="folio"></td>
                 </tr>
 
                 <tr>
-                    <td>Name</td>
+                    <td>Student Name</td>
                     <td id="nombre"></td>
                 </tr>
+<tr>
+    <td>Native Country</td>
+    <td id="nacionalidad"></td>
+</tr>
+
+<tr>
+    <td>Native Language</td>
+    <td id="idiomaNativo"></td>
+</tr>
+                <tr>
+                    <td>Evaluation Date</td>
+                    <td id="fecha"></td>
+                </tr>
+
+            </table>
+
+            <h3 class="seccion">
+                ASSESSMENT RESULTS
+            </h3>
+
+            <table class="puntajes">
 
                 <tr>
                     <td>Listening Comprehension</td>
@@ -121,29 +363,55 @@
                     <td id="reading"></td>
                 </tr>
 
-                <tr class="total">
-                    <td>Total Score</td>
-                    <td id="total"></td>
-                </tr>
+         <tr class="total">
+    <td colspan="2">
 
-                <tr>
-                    <td>Evaluation Date</td>
-                    <td id="fecha"></td>
-                </tr>
+        <div class="resumen-resultados">
+
+            <div class="bloque-puntaje">
+                <span>TOTAL SCORE</span>
+                <strong id="total"></strong>
+                <small>Assessment Score</small>
+            </div>
+
+            <div class="bloque-nivel">
+                <span>ESTIMATED CEFR LEVEL</span>
+                <strong id="nivel"></strong>
+                <small id="descripcionNivel"></small>
+            </div>
+
+        </div>
+
+    </td>
+</tr>
+
             </table>
 
         </section>
 
         <footer>
-            Demonstration system — Practice results only.
-            Not an official certificate.
+
+            <strong>SC English School</strong>
+
+            <br>
+
+            Institutional English Assessment
+
+            <br>
+
+            Not an official ETS TOEFL score report.
+
         </footer>
 
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script>
-<script src="js/reporte.js"></script>
+
+    <script src="js/config.js"></script>
+
+    <script src="js/reporte.js"></script>
+
+   
 
 </body>
 </html>

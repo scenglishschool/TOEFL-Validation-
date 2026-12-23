@@ -50,7 +50,7 @@ async function cargarRegistros() {
 
     const { data, error } = await cliente
        .from("resultados_demo")
-.select("id, folio, nombre, listening, structure, reading, fecha_evaluacion, token_compartir, compartir_activo")
+.select("id, folio, nombre, listening, structure, reading, fecha_evaluacion, token_compartir, compartir_activo, nacionalidad, idioma_nativo, es_prueba")
         .order("folio");
 
     if (error) {
@@ -90,7 +90,7 @@ function mostrarRegistros(lista) {
 
 const valores = [
     registro.folio,
-    registro.nombre,
+    registro.nombre + (registro.es_prueba ? " [DEMO]" : ""),
     registro.listening,
     registro.structure,
     registro.reading,
@@ -180,6 +180,11 @@ $("salir").addEventListener("click", async () => {
     }
 
     registros = [];
+    $("registroForm").reset();
+    folioEditando = null;
+    $("formularioNuevo").hidden = true;
+    $("modalQR").hidden = true;
+    enlaceQRActual = "";
 
     $("resultados").replaceChildren();
     $("cantidad").textContent = "0";
@@ -190,6 +195,10 @@ $("salir").addEventListener("click", async () => {
 });
 
 $("nuevo").addEventListener("click", () => {
+    $("registroForm").reset();
+    folioEditando = null;
+    $("nuevoFolio").readOnly = false;
+    $("formularioNuevo").querySelector("h2").textContent = "Nuevo registro de evaluación";
     $("formularioNuevo").hidden = false;
     $("mensajeRegistro").textContent = "";
 });
@@ -202,7 +211,7 @@ $("cancelarNuevo").addEventListener("click", () => {
 $("nuevoFolio").readOnly = false;
 
 $("formularioNuevo").querySelector("h2")
-    .textContent = "Nuevo registro de prueba";
+    .textContent = "Nuevo registro de evaluación";
 });
 
 $("registroForm").addEventListener("submit", async e => {
@@ -212,13 +221,23 @@ $("registroForm").addEventListener("submit", async e => {
     const registro = {
         folio: $("nuevoFolio").value.trim(),
         nombre: $("nuevoNombre").value.trim(),
+        nacionalidad: $("nuevaNacionalidad").value.trim(),
+        idioma_nativo: $("nuevoIdioma").value.trim(),
+        es_prueba: false,
         listening: Number($("nuevoListening").value),
         structure: Number($("nuevoStructure").value),
         reading: Number($("nuevoReading").value),
         fecha_evaluacion: $("nuevaFecha").value
     };
 
-    $("mensajeRegistro").textContent = "Guardando...";
+    if (!/^[0-9]+$/.test(registro.folio) || !registro.nombre || !registro.nacionalidad || !registro.idioma_nativo) {
+        $("mensajeRegistro").textContent = "Revisa los campos obligatorios.";
+        return;
+    }
+    insert({
+    ...registro,
+    compartir_activo: true 
+});
 
     
 let respuesta;
@@ -255,7 +274,7 @@ const { error } = respuesta;
 $("nuevoFolio").readOnly = false;
 
 $("formularioNuevo").querySelector("h2")
-    .textContent = "Nuevo registro de prueba";
+    .textContent = "Nuevo registro de evaluación";
     $("formularioNuevo").hidden = true;
 
     await cargarRegistros();
@@ -263,13 +282,10 @@ $("formularioNuevo").querySelector("h2")
 
 async function eliminarRegistro(folio) {
 
-    if (!folio.startsWith("DEMO-")) {
-        alert("Solo se permiten registros de demostración.");
-        return;
-    }
+
 
     const confirmar = confirm(
-        "¿Deseas eliminar el registro de prueba " +
+        "¿Deseas eliminar el registro " +
         folio + "?\n\nEsta acción no se puede deshacer."
     );
 
@@ -293,14 +309,15 @@ async function eliminarRegistro(folio) {
         return;
     }
 
-    alert("Registro de prueba eliminado correctamente.");
+    alert("Registro eliminado correctamente.");
 
     await cargarRegistros();
 }
 
 function editarRegistro(registro) {
 
-    if (!registro.folio.startsWith("DEMO-")) {
+    if (registro.es_prueba || registro.folio.startsWith("DEMO-")) {
+        alert("Los registros ficticios anteriores solo se pueden consultar o eliminar.");
         return;
     }
 
@@ -310,6 +327,8 @@ function editarRegistro(registro) {
     $("nuevoFolio").readOnly = true;
 
     $("nuevoNombre").value = registro.nombre;
+    $("nuevaNacionalidad").value = registro.nacionalidad || "";
+    $("nuevoIdioma").value = registro.idioma_nativo || "";
     $("nuevoListening").value = registro.listening;
     $("nuevoStructure").value = registro.structure;
     $("nuevoReading").value = registro.reading;
@@ -318,7 +337,7 @@ function editarRegistro(registro) {
     $("formularioNuevo").hidden = false;
 
     $("formularioNuevo").querySelector("h2")
-        .textContent = "Editar registro de prueba";
+        .textContent = "Editar registro de evaluación";
 
     $("mensajeRegistro").textContent = "";
 
@@ -328,6 +347,7 @@ function editarRegistro(registro) {
 }
 
 function visualizarRegistro(registro) {
+    $("avisoAdmin").hidden = !(registro.es_prueba || registro.folio.startsWith("DEMO-"));
 
     const total = Math.round(
         (
@@ -340,6 +360,8 @@ function visualizarRegistro(registro) {
     const datos = [
         ["Student Number", registro.folio],
         ["Name", registro.nombre],
+        ["Native Country", registro.nacionalidad || "Not specified"],
+        ["Native Language", registro.idioma_nativo || "Not specified"],
         ["Listening Comprehension", registro.listening],
         ["Structure and Written Expression", registro.structure],
         ["Reading Comprehension", registro.reading],
@@ -406,7 +428,9 @@ if (!registro.compartir_activo) {
     return;
 }
 
-const enlace = new URL("reporte.html", window.location.href);
+const enlace = new URL(
+    "https://urirko45chicho-boop.github.io/TOEFL-Validation-/reporte.html"
+);
 
 enlace.searchParams.set("token", registro.token_compartir);
 
@@ -437,7 +461,7 @@ document.addEventListener("click", async (event) => {
         const enlace = document.createElement("a");
 
         enlace.href = canvas.toDataURL("image/png");
-        enlace.download = "QR-DEMO.png";
+        enlace.download = "QR-Reporte.png";
 
         document.body.appendChild(enlace);
         enlace.click();

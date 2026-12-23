@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English Results - DEMO</title>
+<title>SC English School | Administration</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -298,7 +298,7 @@ tr:hover td { background: #f1f5f9; }
 
 <body>
 
-<header>English Results — DEMO</header>
+<header>SC English School — Panel administrativo</header>
 
 <section id="login" class="login">
     <h2>Panel administrativo</h2>
@@ -327,27 +327,31 @@ tr:hover td { background: #f1f5f9; }
 
     <main>
         <h1>Panel administrativo</h1>
-        <p>Entorno de demostración — datos ficticios</p>
+        <p>Sistema de gestión de evaluaciones de inglés</p>
 
 <div class="card" id="formularioNuevo" hidden>
 
-    <h2>Nuevo registro de prueba</h2>
-    <p>Utiliza únicamente datos ficticios.</p>
+    <h2>Nuevo registro de evaluación</h2>
+    <p>Registra únicamente resultados de evaluaciones realizadas.</p>
 
     <form id="registroForm">
 
-        <label>Folio de demostración</label>
+        <label>Folio del estudiante</label>
         <input id="nuevoFolio"
-               placeholder="DEMO-002"
-               pattern="DEMO-[0-9]+"
+               placeholder="00001" inputmode="numeric"
+               pattern="[0-9]+"
                required>
 
-        <label>Nombre ficticio</label>
+        <label>Nombre completo</label>
         <input id="nuevoNombre"
-               value="Alumno ficticio 2"
+               placeholder="Nombre y apellidos"
                required>
 
-        <label>Listening Comprehension</label>
+        <label>País de origen</label>
+<input id="nuevaNacionalidad" value="Mexico" required>
+<label>Idioma nativo</label>
+<input id="nuevoIdioma" value="Spanish" required>
+<label>Listening Comprehension</label>
         <input type="number" id="nuevoListening"
                min="31" max="68" required>
 
@@ -362,7 +366,7 @@ tr:hover td { background: #f1f5f9; }
         <label>Fecha de evaluación</label>
         <input type="date" id="nuevaFecha" required>
 
-        <button type="submit">Guardar registro DEMO</button>
+        <button type="submit">Guardar registro</button>
 
         <button type="button" id="cancelarNuevo">
             Cancelar
@@ -387,7 +391,7 @@ tr:hover td { background: #f1f5f9; }
         </div>
 
         <div class="card">
-            <h2>Registros de prueba</h2>
+            <h2>Registros de evaluaciones</h2>
 
             <input type="search" id="buscar"
                 placeholder="Buscar por nombre o folio...">
@@ -421,13 +425,14 @@ tr:hover td { background: #f1f5f9; }
 
 <dialog id="ventanaResultado">
 
-    <h2>English Practice Score Report</h2>
+    <h2>Institutional English Assessment</h2>
 
-    <p class="aviso-demo">
+    <p class="aviso-demo" id="avisoAdmin" hidden>
         DEMO — SIN VALIDEZ OFICIAL
     </p>
 
-    <h3>Student Information</h3>
+    <p>SC English School — Not an official ETS TOEFL score report.</p>
+<h3>Student Information</h3>
 
     <table>
         <tbody id="datosIndividuales"></tbody>
@@ -445,7 +450,7 @@ tr:hover td { background: #f1f5f9; }
 
         <h2>Código QR del registro</h2>
 
-        <p>Reporte DEMO — Sin validez oficial</p>
+        <p>Comparte únicamente con el estudiante autorizado.</p>
 
         <p id="folioQR"></p>
 

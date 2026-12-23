@@ -1,35 +1,221 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Validación de resultados | SC English School</title>
-  <link rel="stylesheet" href="css/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+
+    <title>SC English School | Assessment System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f3f6;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #263648;
+        }
+
+        header {
+            background: white;
+            border-bottom: 4px solid #102e50;
+            padding: 24px;
+        }
+
+        .encabezado {
+            max-width: 900px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo {
+            background: #102e50;
+            color: white;
+            width: 75px;
+            height: 75px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            color: #102e50;
+            margin: 0 0 6px;
+            font-size: 27px;
+        }
+
+        .subtitulo {
+            color: #64748b;
+            margin: 0;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .bienvenida {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .bienvenida h2 {
+            color: #102e50;
+            font-size: 30px;
+        }
+
+        .opciones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .tarjeta {
+            background: white;
+            border: 1px solid #dce1e7;
+            border-top: 5px solid #102e50;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 18px #0000000c;
+        }
+
+        .tarjeta h3 {
+            color: #102e50;
+            font-size: 22px;
+            margin-top: 0;
+        }
+
+        .tarjeta p {
+            line-height: 1.7;
+            color: #64748b;
+        }
+
+        .boton {
+            display: block;
+            text-align: center;
+            background: #102e50;
+            color: white;
+            padding: 14px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .boton:hover {
+            background: #204b75;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 650px) {
+            .opciones {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .logo {
+                width: 55px;
+                height: 55px;
+                font-size: 25px;
+            }
+
+            .bienvenida h2 {
+                font-size: 24px;
+            }
+
+            main {
+                margin: 15px auto;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <header class="site-header">SC English School</header>
 
-  <main class="page-main">
-    <article class="score-card" aria-labelledby="report-title">
-      <h1 id="report-title">TOEFL ITP SCORE REPORT</h1>
+    <header>
+        <div class="encabezado">
+            <div class="logo">SC</div>
+            <div>
+                <h1>SC English School</h1>
+                <p class="subtitulo">
+                    English Language Assessment
+                </p>
+            </div>
+        </div>
+    </header>
 
-      <h2>Student Information</h2>
-      <dl class="student-data" id="student-data"></dl>
+    <main>
 
-      <section class="scores" aria-label="Resultados TOEFL ITP">
-        <div class="score-row"><span>Listening Comprehension:</span><strong id="listening"></strong></div>
-        <div class="score-row"><span>Structure and Written Expression:</span><strong id="structure"></strong></div>
-        <div class="score-row"><span>Reading Comprehension:</span><strong id="reading"></strong></div>
-        <div class="total-row"><span>Total Score:</span><strong id="total"></strong></div>
-        <div class="total-row"><span>CEFR:</span><strong id="cefr"></strong></div>
-      </section>
+        <div class="bienvenida">
+            <h2>Sistema de evaluación de inglés</h2>
+            <p>
+                Plataforma institucional de administración
+                y validación de resultados.
+            </p>
+        </div>
 
-      <p class="evaluation-date">Evaluation Date: <span id="evaluation-date"></span></p>
-      <p class="demo-note">DEMO — ejemplo de diseño. No es un resultado oficial.</p>
-    </article>
-  </main>
+        <div class="opciones">
 
-  <footer class="site-footer">© 2026 SC English School</footer>
-  <script src="js/app.js"></script>
+            <section class="tarjeta">
+                <h3>Validación de resultados</h3>
+
+                <p>
+                    Para consultar un reporte individual,
+                    escanea el código QR proporcionado
+                    por SC English School.
+                </p>
+
+                <p>
+                    También puedes utilizar el enlace
+                    individual de tu reporte.
+                </p>
+            </section>
+
+            <section class="tarjeta">
+                <h3>Acceso administrativo</h3>
+
+                <p>
+                    Área exclusiva para personal autorizado.
+                    Administración de evaluaciones,
+                    resultados y reportes individuales.
+                </p>
+
+                <a class="boton" href="admin.html">
+                    Iniciar sesión
+                </a>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <strong>SC English School</strong><br>
+        Institutional English Assessment<br>
+        Not an official ETS TOEFL score report.<br>
+        &copy; 2026 SC English School
+    </footer>
+
 </body>
 </html>

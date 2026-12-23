@@ -214,10 +214,19 @@ $("formularioNuevo").querySelector("h2")
     .textContent = "Nuevo registro de evaluación";
 });
 
-$("registroForm").addEventListener("submit", async e => {
+const formularioRegistro = $("registroForm");
+let guardandoRegistro = false;
 
+formularioRegistro.addEventListener("invalid", e => {
+    $("mensajeRegistro").style.color = "red";
+    $("mensajeRegistro").textContent = e.target.validationMessage || "Revisa los campos del formulario.";
+}, true);
+
+formularioRegistro.addEventListener("submit", async e => {
     e.preventDefault();
-
+    if (guardandoRegistro) return;
+    const mensaje = $("mensajeRegistro");
+    const boton = e.submitter;
     const registro = {
         folio: $("nuevoFolio").value.trim(),
         nombre: $("nuevoNombre").value.trim(),
@@ -229,57 +238,46 @@ $("registroForm").addEventListener("submit", async e => {
         reading: Number($("nuevoReading").value),
         fecha_evaluacion: $("nuevaFecha").value
     };
-
-    if (!/^[0-9]+$/.test(registro.folio) || !registro.nombre || !registro.nacionalidad || !registro.idioma_nativo) {
-        $("mensajeRegistro").textContent = "Revisa los campos obligatorios.";
+    mensaje.style.color = "red";
+    if (!/^[0-9]+$/.test(registro.folio) || !registro.nombre || !registro.nacionalidad || !registro.idioma_nativo || !registro.fecha_evaluacion) {
+        mensaje.textContent = "Revisa los campos obligatorios.";
         return;
     }
-    
-
-    
-
-let respuesta;
-
-if (folioEditando !== null) {
-
-    respuesta = await cliente
-        .from("resultados_demo")
-        .update(registro)
-        .eq("folio", folioEditando)
-        .select("folio")
-        .single();
-
-} else {
-
-    respuesta = await cliente
-        .from("resultados_demo")
-        .insert({
-            ...registro,
-            compartir_activo: true
-        });
-
-}
-
-const { error } = respuesta;
-
-
-
-    if (error) {
-        $("mensajeRegistro").style.color = "red";
-        $("mensajeRegistro").textContent = error.message;
+    if (![[registro.listening, 68], [registro.structure, 68], [registro.reading, 67]].every(([v, max]) => Number.isInteger(v) && v >= 31 && v <= max)) {
+        mensaje.textContent = "Puntuaciones fuera del rango permitido.";
         return;
     }
-
-    $("registroForm").reset();
-    folioEditando = null;
-
-$("nuevoFolio").readOnly = false;
-
-$("formularioNuevo").querySelector("h2")
-    .textContent = "Nuevo registro de evaluación";
-    $("formularioNuevo").hidden = true;
-
-    await cargarRegistros();
+    const editando = folioEditando !== null;
+    if (!editando && !confirm("¿La evaluación es real y el alumno autorizó compartir sus resultados mediante QR?")) {
+        mensaje.textContent = "Registro cancelado.";
+        return;
+    }
+    guardandoRegistro = true;
+    if (boton) boton.disabled = true;
+    mensaje.style.color = "#102e50";
+    mensaje.textContent = "Guardando...";
+    try {
+        const respuesta = editando
+            ? await cliente.from("resultados_demo").update(registro).eq("folio", folioEditando).select("folio").single()
+            : await cliente.from("resultados_demo").insert({...registro, compartir_activo: true}).select("folio").single();
+        if (respuesta.error || !respuesta.data) {
+            throw new Error(respuesta.error?.message || "No se confirmó el guardado.");
+        }
+        formularioRegistro.reset();
+        folioEditando = null;
+        $("nuevoFolio").readOnly = false;
+        $("formularioNuevo").querySelector("h2").textContent = "Nuevo registro de evaluación";
+        $("formularioNuevo").hidden = true;
+        alert("Evaluación guardada correctamente.");
+        await cargarRegistros();
+    } catch (error) {
+        mensaje.style.color = "red";
+        mensaje.textContent = "Error: " + error.message;
+        console.error("Error al guardar:", error.message);
+    } finally {
+        guardandoRegistro = false;
+        if (boton) boton.disabled = false;
+    }
 });
 
 async function eliminarRegistro(folio) {
